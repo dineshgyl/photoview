@@ -39,19 +39,28 @@ for the next release (PostgreSQL 17 remains supported). If you follow `master`, 
 
 Don't forget to back up your database before upgrading.
 
-## Demo site
+## Community-hosted demo site
 
-Visit [https://photos.qpqp.dk/](https://photos.qpqp.dk/)
+> [!WARNING]
+> This demo site is hosted and controlled by a community member, not by the Photoview maintainers.
+> The maintainers cannot guarantee anything about it, including its security.
+> Opening it is at your own risk.
+
+Visit [https://photoview.demo.simafri.com](https://photoview.demo.simafri.com), hosted by [Simafri](https://www.simafri.com/en/managed-vps/)
 
 Username: **demo**
 
-Password: **demo**
+Password: **demo1234**
+
+It runs the latest `master` image and is reset every night at 03:00 UTC.
+
+Its deployment and nightly reset are public: [simon-vasconcelos-lee/photoview-demo](https://github.com/simon-vasconcelos-lee/photoview-demo).
 
 ## Contents
 
 - [ATTENTION to Docker users !!!](#attention-to-docker-users-)
 - [ATTENTION to PostgreSQL users !!!](#attention-to-postgresql-users-)
-  - [Demo site](#demo-site)
+  - [Community-hosted demo site](#community-hosted-demo-site)
   - [Contents](#contents)
   - [Main features](#main-features)
   - [Supported platforms](#supported-platforms)
@@ -258,7 +267,7 @@ $ docker compose -f dev-compose.yaml build # Build images for development
 $ docker compose -f dev-compose.yaml up # Launch API and UI servers
 ```
 
-The graphql playground can now be accessed at [localhost:4001](http://localhost:4001). The site can now be accessed at [localhost:1234](http://localhost:1234). Both servers will be relaunched after the code is changed.
+The graphql playground can now be accessed at [localhost:4001/api/](http://localhost:4001/api/). The site can now be accessed at [localhost:1234](http://localhost:1234). Both servers will be relaunched after the code is changed.
 
 By default, it uses sqlite3 as database. To run servers with other database, please update `PHOTOVIEW_DATABASE_DRIVER` value in `dev-compose.yaml` file and run:
 
@@ -280,7 +289,7 @@ $ docker run --rm -it -v `pwd`:/app --network host --env-file api/example.env ph
     reflex -g '*.go' -s -- go run . # Monitor source code and (re)launch API server
 ```
 
-The graphql playground can now be accessed at [localhost:4001](http://localhost:4001).
+The graphql playground can now be accessed at [localhost:4001/api/](http://localhost:4001/api/).
 
 > [!NOTE]
 > The server runs on the host network as `--network host` flag. It's easy to communicate between API server and UI server. If you don't want to do that, please check [Docker Network](https://docs.docker.com/network/) to create a new network to run servers.
@@ -405,7 +414,7 @@ $ cd ./api
 $ reflex -g '*.go' -s -- go run .
 ```
 
-The graphql playground can now be accessed at [localhost:4001](http://localhost:4001).
+The graphql playground can now be accessed at [localhost:4001/api/](http://localhost:4001/api/).
 
 ### Start UI server
 
